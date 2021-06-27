@@ -4,3 +4,5 @@
 - [Base project structure](https://github.com/honzaap/Systemizer/wiki/base-project-structure)
 - [Component structure](https://github.com/honzaap/Systemizer/wiki/component-structure)
 - [Setting up a new component](https://github.com/honzaap/Systemizer/wiki/setting-up-a-new-component)
+#
+- [How to contribute](https://github.com/honzaap/Systemizer/wiki/How-to-contribute)
