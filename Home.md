@@ -9,3 +9,5 @@ Welcome to the Systemizer wiki. This will take you through this project and its 
 - [Component structure](https://github.com/honzaap/Systemizer/wiki/component-structure)
 ### Adding new components
 - [Setting up a new component](https://github.com/honzaap/Systemizer/wiki/setting-up-a-new-component)
+### Contributing
+- [How to contribute](https://github.com/honzaap/Systemizer/wiki/How-to-contribute)
