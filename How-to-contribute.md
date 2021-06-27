@@ -7,5 +7,6 @@ Systemizer is open to contributions from anyone. If you want to contribute creat
 - You can add new components if they are in the Issues section, otherwise ask in the [discussions](https://github.com/honzaap/Systemizer/discussions). 
 - If you find any bugs, feel free to fix them.
 - There may be some typos in code/html/css/documentation, feel free to fix those. 
+- Contributing doesn't need to mean adding code. Your feedback is as important! 
 
 > Any changes that will be merged won't be seen until a production build to /docs is made. Don't build the project by your own, the owner of the repo will build it in next commit. 
