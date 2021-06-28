@@ -169,7 +169,7 @@ The *webserver.component.ts* file:
 export class WebserverComponent extends OperatorComponent implements OnInit {
 
 	public LogicWebServer : WebServer = new WebServer(); // This is the property that holds the logic WebServer
-	@ViewChild("conn", { read: ViewContainerRef }) conn; // Get the template for nodes
+	@ViewChild("conn", { read: ViewContainerRef }) conn; // Get the template for ports
 
         // Inject needed services and pass them to parent
 	constructor(placingService: PlacingService, selectionService: SelectionService, resolver: ComponentFactoryResolver, changesService: ChangesService){
