@@ -228,4 +228,4 @@ private getComponentType(component: any){
         return "WebServer";
     ....
 ```
-That's all what's needed to create a new component. 
+That's all what's needed to create a new component. The [next section](https://github.com/honzaap/Systemizer/wiki/services) talks about services in Systemizer.
