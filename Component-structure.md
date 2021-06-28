@@ -6,10 +6,10 @@ Every component is made of at least 2 things (and 4 files). These are:
 - The Angular component that represents the UI of the component. 
 
 ## The logic of the component
-### Ports (nodes)
+### Ports 
 This is the Typescript class that is in */src/models* folder. Every logic component needs to implement the **IDataOperator** interface that is in */src/interfaces* and extend the **LogicComponent** class. 
 
-Components can also have ports (or nodes) that can be of either input or output type. It is important to keep the property naming convention with these ports, that is *inputPort* for input port and *outputPort* for output port
+Components can also have ports that can be of either input or output type. It is important to keep the property naming convention with these ports, that is *inputPort* for input port and *outputPort* for output port
 
 ```typescript
 export class LoadBalancer extends LogicComponent implements IDataOperator {
@@ -40,7 +40,7 @@ Every template needs a input tag that represent the title above the component. T
 #compTitle type="text" class="component-title" [(ngModel)]="[Logic Component Name].options.title" spellcheck="false">
 ```
 
-Then there is the component div that visually represents the component. Inside it is icon of component and template with #conn reference that is used to dynamically create ports(nodes).
+Then there is the component div that visually represents the component. Inside it is icon of component and template with #conn reference that is used to dynamically create ports.
 ```html
 <div #anchorRef
 (mousedown)="handleMousedown($event)"
