@@ -102,21 +102,17 @@ There are more methods implemented from interface, it is *getAvailableEndpoints*
 # Creating the UI 
 As said in previous section, Angular component consists of 3 files, the HTML template, TypeScript class and Scss styles
 ## HTML Template
-The first element to create is the title of the component that is 2-way binded to title property in options of the component. The main component div comes right after it. It has a template with #conn referce for dynamically created ports and an image container.
+The first element to create is the main component div. It has a template with #conn referce to dynamically craete elements like title and ports. Inside of it is also an image container. Events are binded to image container since it's the area that is visible to user.
 
 The *webserver.component.html* file: 
 ```html 
-<input [style.left.px]="LogicWebServer.options.X-20"
-[style.top.px]="LogicWebServer.options.Y-20"  <!-- The title stays 20px above component -->
-#compTitle type="text" class="component-title" [(ngModel)]="LogicWebServer.options.title" spellcheck="false">
 <div #anchorRef
-(mousedown)="handleMousedown( $event )"       <!-- Handle event for mousedown -->
-(click)="handleClick()"                       <!-- Handle event for click -->
 class="anchor component"
 [style.left.px]="LogicWebServer.options.X"
 [style.top.px]="LogicWebServer.options.Y">
-    <template #conn></template>               <!-- Template for inserting ports -->
-    <div class="img-container">
+    <template #conn></template>               <!-- Template for inserting dynamically created components-->
+    <div class="img-container" (mousedown)="handleMousedown( $event )"       <!-- Handle event for mousedown -->
+                               (click)="handleClick()">                      <!-- Handle event for click -->
         <img src="./assets/webserver.svg">
     </div>  
 </div>
