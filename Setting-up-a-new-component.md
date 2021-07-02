@@ -35,45 +35,14 @@ export class Port {
 The next will be the *receiveData* method that is implemented from **IDataOperator**, it takes object of type **RequestData** as a parameter. The **RequestData** class contains informations needed for sending and receiving data.
 ```typescript
    async receiveData(data: RequestData) {
-        // Checking for 404 and 405
-        let hasEndpoint = false; // Whether the WebServer actually has the endpoint specified in data
-        let notAllowed = false;  // Whether the endpoint supports the HTTP method specified in data
-        let targetEndpoint: Endpoint;
-        let targetUrl = data.header.endpoint.endpoint.url;
-
-        this.options.endpoints.filter(endpoint => 
-            endpoint.url == targetUrl
-        ).forEach(endpoint => {
-            hasEndpoint = true;
-            if(endpoint.supportedMethods.indexOf(data.header.endpoint.method) == -1)
-                notAllowed = true;
-            else{
-                // Found wanted endpoint
-                notAllowed = false;
-                targetEndpoint = endpoint;
-                return;
-            }
-        })
-
-        if(!hasEndpoint){ // The endpoint wasn't found (404)
-            this.fireShowStatusCode(HTTPStatus["Not Found"]) // Fires event that is then catched and shown on screen
+        let targetEndpoint = this.getTargetEndpoint(data); // Get the endpoint that the request is meant to hit
+        if(targetEndpoint == null)
             return;
-        }
-        if(notAllowed){ // The endpoint was found but method is not allowed (405)
-            this.fireShowStatusCode(HTTPStatus["Method Not Allowed"]); // Fires event that is then catched and shown on screen
-            return;
-        }
 
-        this.connectionTable[data.requestId] = data.origin; // Assing the ID of the request to connection from which it came
-        this.fireReceiveData(data); // Fire event that is then catched and visualized
+        this.connectionTable[data.requestId] = data.origin; // Assign requestId to connection which it came from
+        this.fireReceiveData(data); // Fire the receiveData event
 
-        let response = new RequestData(); // Create a new response and populate it
-        response.header = new RequestDataHeader(data.header.endpoint, Protocol.HTTP);
-        response.origin = data.origin;
-        response.originID = this.originID;
-        response.requestId = UUID();          // It is a new response
-        response.responseId = data.requestId; // that reponds to received request
-        await this.sendData(response); // Return response back
+        await this.sendData(this.getResponse(data)); // Return response to given request
     }
 ```
 
