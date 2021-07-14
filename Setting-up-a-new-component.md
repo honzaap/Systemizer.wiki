@@ -11,13 +11,13 @@ export class WebServer extends EndpointOperator implements IDataOperator { // We
     inputPort: Port;
     options: WebServerOptions;
     connectionTable: { [id:string]: Connection } = {};
-    originID: string; // Unique identifier for every component
+
     constructor() {
         super();
         this.inputPort = new Port(this, false, true); // pass in (parent, isOutput, hasMultipleConnections)
         this.options = new WebServerOptions();  // Create new options
         this.options.title = "Web Server";
-        this.originID = UUID(); // UUID is class in /src/shared/ExtensionMethods.ts
+       
         this.options.endpoints = [
             new Endpoint("/",[HTTPMethod.GET])  // Create one default endpoint   
         ]
@@ -76,7 +76,6 @@ The first element to create is the main component div. It has a template with #c
 The *webserver.component.html* file: 
 ```html 
 <div #anchorRef
-class="anchor component"
 [style.left.px]="LogicWebServer.options.X"
 [style.top.px]="LogicWebServer.options.Y">
     <template #conn></template>               <!-- Template for inserting dynamically created components-->
@@ -137,8 +136,8 @@ export class WebserverComponent extends OperatorComponent implements OnInit {
 	@ViewChild("conn", { read: ViewContainerRef }) conn; // Get the template for ports
 
         // Inject needed services and pass them to parent
-	constructor(placingService: PlacingService, selectionService: SelectionService, resolver: ComponentFactoryResolver, changesService: ChangesService){
-		super(placingService, selectionService, resolver, changesService);
+	constructor(placingService: PlacingService, selectionService: SelectionService, resolver: ComponentFactoryResolver){
+		super(placingService, selectionService, resolver);
   	}
 ...
 ```
@@ -178,19 +177,20 @@ Next, you need to include the component in methods that save/load components
 
 In */board/board.component.ts*:
 ```typescript
-getComponentTypeFromName(name: string){
-    switch(name){
-      ...
-      case "WebServer":
-          return WebServerComponent;
-      ....
+componentTypes = { 
+	...
+	WebServer: WebserverComponent
+        ...
+}
 ```
 And in */app/saving.service.ts*:
 ```typescript
-private getComponentType(component: any){
-    ...
-    else if(component instanceof WebSever) // constructor.name doesnt work in production unless you have "sourceMap": true which makes final code 2x larger...
-        return "WebServer";
-    ....
+import { WebServer } from 'src/models/WebServer'
+...
+types = {
+	...
+        WebServer
+        ...
+}
 ```
 That's all what's needed to create a new component. The [next section](https://github.com/honzaap/Systemizer/wiki/services) talks about services in Systemizer.
