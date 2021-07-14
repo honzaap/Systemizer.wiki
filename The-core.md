@@ -2,7 +2,7 @@
 
 Systemizer is an Angular project, it doesn't have any backend and is currently being hosted on GitHub pages. 
 
-This project is open to contributions, if you want to want to contribute, just create a pull request. I will then review it and merge it. 
+This project is open to contributions, if you want to want to contribute, just create a pull request. It will then be reviewed and merged. 
 
 To install Systemizer, continue to the [next section](https://github.com/honzaap/Systemizer/wiki/installation)
 
