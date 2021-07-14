@@ -33,23 +33,14 @@ After you've created the logic component, it's time to add UI (sometimes Angular
 $ ng g c board/components <name>
 ```
 #### The template
-Every template needs a input tag that represent the title above the component. This element can't be created dynamically so the best you can do is copy/paste it from already made component or from this template: 
-```html
-<input [style.left.px]="[Logic Component Name].options.X-20"
-[style.top.px]="[Logic Component Name].options.Y-20" 
-#compTitle type="text" class="component-title" [(ngModel)]="[Logic Component Name].options.title" spellcheck="false">
-```
-
-Then there is the component div that visually represents the component. Inside it is icon of component and template with #conn reference that is used to dynamically create ports.
+Every component needs a container that holds everything together. Inside it is icon of component and template with #conn reference that is used to dynamically create ports and titles.
 ```html
 <div #anchorRef
-(mousedown)="handleMousedown($event)"
-(click)="handleClick()"
-class="anchor component"
 [style.left.px]="[Logic Component Name].options.X "
 [style.top.px]="[Logic Component Name].options.Y">
     <template #conn></template>
-    <div class="img-container">
+    <div class="img-container" (mousedown)="handleMousedown($event)"
+    (click)="handleClick($event)">
         <img src="./assets/[icon].svg">
     </div>    
 </div>
