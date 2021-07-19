@@ -21,14 +21,13 @@ Saving service takes care of saving to localStorage and getting a JSON represent
 | getBoardJson | <p>allLogicComponents: IDataOperator[]<br>systemName: string</p> | Returns JSON with state of given array of components and name |
 | save | allLogicComponents: IDataOperator[] | Saves the array of components to localStorage with the current system name |
 
-## Viewing service
+## Export service
 */app/viewing.service.ts*
 
 Viewing service is used to modify the look of the application. It can also change if certain elements are displayed or not. 
 | Method | Arguments | Description |
 | ------ | --------- | ----------- |
-| isHelpersDisabled | | Returns true if the ? helpers are disabled, otherwise false |
-| setHelpersDisabled | disabled: boolean | Sets the ? helpers to disabled if true, otherwise false. 
+| getComponentSize | component: IDataOperator | Returns {width: number, height: number} with size of the component |
 
 <br>
 That is it for services. There are some services that weren't covered, those are either still in making or are not important for common use. 
