@@ -11,4 +11,4 @@ Systemizer is open to contributions from anyone. If you want to contribute creat
 - Contributing doesn't need to mean adding code. Your feedback is as important! 
 - If you have an idea for a new feature or component but don't know how to implement it, feel free to [create an Issue](https://github.com/honzaap/Systemizer/issues) or share it in [Discussions](https://github.com/honzaap/Systemizer/discussions).
 
-> Any changes that will be merged won't be seen until a production build to /docs is made. Don't build the project by your own, the owner of the repo will build it in the next commit. 
+> Any changes that will be merged won't be seen until a production build to /docs are made. Don't build the project on your own, the owner of the repo will build it in the next commit. 
