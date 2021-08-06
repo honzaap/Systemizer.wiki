@@ -152,10 +152,8 @@ We also need to setup few more functions, that is *ngAfterViewInit*, where we wi
 	}
 ```
 ## Scss styles
-If you want to add styles to your component, you can add them to the file dedicated only for given Angular component. These are the basic things that should be in your style file: 
+If you want to add styles to your component, you can add them to the file dedicated only for given Angular component. These are the basic things that should be in your styles file for a new component: 
 ```scss
-@import "../../../../colors";
-
 :host{
     position: relative;
 }
