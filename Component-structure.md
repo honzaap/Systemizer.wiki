@@ -25,7 +25,7 @@ export class LoadBalancerOptions extends Options {
     algorithm: BalancingAlgorithm = BalancingAlgorithm["Round Robin"];
 }
 ```
-If you have options like **BalancingAlgorith** that can be one of many given values, you can create enum in the */src/models/enums* folder
+If you have options like **BalancingAlgorithm** that can be one of many given values, you can create enum in the */src/models/enums* folder
 
 ### Creating Angular component
 After you've created the logic component, it's time to add UI (sometimes Angular components need to implement some logic too)
