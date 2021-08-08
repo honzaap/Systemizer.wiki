@@ -17,8 +17,8 @@ This is where the real application is. The rest of the folders will be relative 
 | /app/pages            | Pages without much functionality go there (landing page for example) |
 | /app/board            | The main board component and anything related to it is found there. |
 | /app/board/components | The UI representation of the components goes there. |
-| /styles.scss          | These are global styles that can applied to any component. |
-| /colors.scss          | These are the main colors of the whole application. |
+| /styles.scss          | These are global styles that can applied to any component. All css colors can be found there |
+
 
 This is the basic structure of the project, not all is covered because some things are self explanatory and don't need any further description.
 The next section will cover the [Component structure](https://github.com/honzaap/Systemizer/wiki/component-structure)
