@@ -151,6 +151,7 @@ We also need to setup few more functions, that is *ngAfterViewInit*, where we wi
 		return this.LogicWebServer; // Return the logic component
 	}
 ```
+> Systemizer components use manual change detection via [ChangeDetectorRef.detectChanges()](https://angular.io/api/core/ChangeDetectorRef). When a component is selected, the change detection turns to automatic. If you want to use data binding on a component outside of its selection, keep that in mind!
 ## Scss styles
 If you want to add styles to your component, you can add them to the file dedicated only for given Angular component. These are the basic things that should be in your styles file for a new component: 
 ```scss
