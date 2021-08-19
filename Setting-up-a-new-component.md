@@ -117,39 +117,29 @@ Every component can also have an options and actions section. Since our example 
 </div>
 ```
 ## Typescript class
-Every class of a component should extend the **OperatorComponent** class. It takes care of some function that are common across all components and also provides properties that can be accessed in template. There are also queries that are injected through the @Component decorator. 
+Every class of a component should extend the **OperatorComponent** class. It takes care of some function that are common across all components and also provides properties that can be accessed in template.
 
 The *webserver.component.ts* file: 
 ```typescript
 @Component({
 	selector: 'webserver',
-	queries: {
-		anchorRef: new ViewChild( "anchorRef" ), // Pass the main div
-		optionsRef: new ViewChild( "options" ),  // Pass the options section
-	},
 	templateUrl: './webserver.component.html',
 	styleUrls: ['./webserver.component.scss']
 })
 export class WebserverComponent extends OperatorComponent implements OnInit {
 
 	public LogicWebServer : WebServer = new WebServer(); // This is the property that holds the logic WebServer
-	@ViewChild("conn", { read: ViewContainerRef }) conn; // Get the template for ports
-
-        // Inject needed services and pass them to parent
-	constructor(placingService: PlacingService, selectionService: SelectionService, resolver: ComponentFactoryResolver){
-		super(placingService, selectionService, resolver);
-  	}
 ...
 ```
-We also need to setup few more functions, that is *ngAfterViewInit*, where we will init the component, and *getLogicComponent* that will return the logic WebSever,
+We also need to setup few more functions, that is *getColor*, that will return the color of the component, and *getLogicComponent* that will return the logic WebSever,
 ```typescript
-	ngAfterViewInit(): void {
-		super.Init(this.conn); // Pass the port template to parent
-	}
-
 	public getLogicComponent(){
 		return this.LogicWebServer; // Return the logic component
 	}
+        public static getColor(){
+		return new WebServer().color; // Return the color of WebServer
+        }
+
 ```
 > Systemizer components use manual change detection via [ChangeDetectorRef.detectChanges()](https://angular.io/api/core/ChangeDetectorRef). When a component is selected, the change detection turns to automatic. If you want to use data binding on a component outside of its selection, keep that in mind!
 ## Scss styles
