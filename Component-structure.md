@@ -47,15 +47,11 @@ Every component needs a container that holds everything together. Inside it is i
 ```
 Last part of the template is #options div and #actions div. This is where the options and actions section will go. A lot of inputs are made with [Angular Material](https://material.angular.io/components/categories) components (though most of the styles are then re-made in *styles.scss*). 
 #### The component class
-The Angular component should extend *OperatorComponent* class that's in */board/components/Shared*. There should also be *@Component* decorator to which you need to pass *queries* object with reference to *#anchorRef* (main component div) and/or *#options* and *#actions* 
+The Angular component should extend *OperatorComponent* class that's in */board/components/Shared*.
 ```typescript
 @Component({
   	selector: 'loadbalancer',
 	templateUrl: './loadbalancer.component.html',
-	queries: {
-		anchorRef: new ViewChild( "anchorRef" ),
-		optionsRef: new ViewChild( "options" ),
-	},
   	styleUrls: ['./loadbalancer.component.scss']
 })
 export class LoadbalancerComponent extends OperatorComponent implements OnInit {
